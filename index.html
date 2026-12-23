@@ -27,15 +27,29 @@
 <div class="photo"><img src="images/profile.jpeg" width="1254" height="1254" alt="Gamu Mhere"></div>
 </header>
 </div>
-<div class="rally">
-<canvas aria-hidden="true"></canvas>
-<div class="wrap"><p>Tap the chart to serve another ball.</p><button id="pause" type="button">Pause</button></div>
+<section class="ask" aria-label="Three problems I solved with code">
+<div class="wrap">
+<div class="query">
+<div class="picks"><button type="button" aria-pressed="true">Testing</button><button type="button" aria-pressed="false">Data</button><button type="button" aria-pressed="false">Music</button><button type="button" id="pause">Pause</button></div>
+<p class="question">Can the tests run faster?</p>
+<pre><code># Only for tests, not real logins
+real = bcrypt.gensalt
+bcrypt.gensalt = (
+  lambda rounds=12, prefix=b"2b":
+    real(4, prefix))</code></pre>
 </div>
+<div class="answer">
+<canvas aria-hidden="true"></canvas>
+<p class="finding">One small fix cut the wait by 88%.</p>
+</div>
+<p class="small">Real results from my projects. The code is simplified.</p>
+</div>
+</section>
 
 <main>
 <section id="projects" class="band"><div class="wrap">
 <h2>Key projects</h2>
-<article class="feature">
+<article id="lost-in-translation" class="feature">
 <div class="project">
 <p class="big">88%</p><p class="label">less time spent running the backend tests</p>
 <h3>Lost In Translation: Language Scavenger Hunt Web App</h3>
@@ -53,42 +67,42 @@
 </svg>
 </article>
 <div class="two projects">
-<article class="project">
+<article id="beauty" class="project">
 <p class="big">0.1</p><p class="label">stars is about all the extra rating pricey products get</p>
 <h3>Is Expensive Beauty Worth It? Price vs. Rating Analysis</h3>
 <p class="text">Compares prices and customer ratings for 2,784 Sephora products to see if paying more gets you something people like more. Pricey products rated only about 0.1 stars higher out of 5, with a clear gap in just 4 of 29 product types. It also compares ingredient lists to find cheaper lookalikes.</p>
 <p class="tools">Python, SQL, Data Cleaning, Data Visualization</p>
 <div class="buttons"><a class="button main" href="https://gamurrrrr.github.io/is-expensive-beauty-worth-it/" target="_blank" rel="noopener">View website</a><a class="button" href="https://github.com/gamurrrrr/is-expensive-beauty-worth-it" target="_blank" rel="noopener">Source code</a></div>
 </article>
-<article class="project">
+<article id="drake" class="project">
 <p class="big">309</p><p class="label">Drake songs scored for every part of a workout</p>
 <h3>Drake at the Gym: Matching Music to Workouts</h3>
 <p class="text">Scores 309 Drake songs from 17 albums to find the best fit for warm-up, lifting, cardio and cool-down. <em>Thank Me Later</em> came out on top for lifting and <em>ICEMAN</em> for cardio. The results were checked by changing the scoring at random 1,000 times.</p>
 <p class="tools">Python, SQL, Scoring Model, Interactive Website</p>
 <div class="buttons"><a class="button main" href="https://gamurrrrr.github.io/drake-at-the-gym/" target="_blank" rel="noopener">View website</a><a class="button" href="https://github.com/gamurrrrr/drake-at-the-gym" target="_blank" rel="noopener">Source code</a></div>
 </article>
-<article class="project">
+<article id="supply-chain" class="project">
 <p class="big">0.042</p><p class="label">was Toronto’s efficiency score, the best of three warehouses</p>
 <h3>Supply Chain &amp; Operations Analysis</h3>
 <p class="text">Analyzed 4 years of sales and inventory data to identify cost-saving opportunities. Developed a custom "Warehouse Efficiency Score" to benchmark facility performance and used linear forecasting to predict 2024 revenue trends. Recommendations included liquidating dead stock and standardizing workflows based on the top-performing Toronto facility.</p>
 <p class="tools">SQL, Excel Forecasting, Data Visualization, Strategic Planning</p>
 <div class="buttons"><a class="button main" href="project-analysis.html">View case study</a></div>
 </article>
-<article class="project">
+<article id="easytime" class="project">
 <p class="big">~40%</p><p class="label">less admin time than scheduling in spreadsheets</p>
 <h3>EasyTime: Workforce Optimization and Operational Efficiency</h3>
 <p class="text">EasyTime is a web-based staff scheduling and time-tracking app designed for small businesses, inspired by the scheduling inefficiencies I noticed while working in retail. It simplifies creating and managing employee schedules, clock-ins, and availability while providing features like shift swaps, payroll estimates, and exportable summaries, all in one modern, intuitive interface.</p>
 <p class="tools">Smartsheet, Figma, Process Improvement, React + Vite</p>
 <div class="buttons"><a class="button main" href="project-easytime.html">Project brief</a><a class="button" href="https://github.com/gamurrrrr/EasyTimeScheduling" target="_blank" rel="noopener">Source code</a></div>
 </article>
-<article class="project">
+<article id="local-roots" class="project">
 <p class="big">100%</p><p class="label">of the 10 locals surveyed preferred a mobile app</p>
 <h3>Local Roots: Direct-to-Consumer Marketplace</h3>
 <p class="text">Identified the difficulties the average consumer faces in trying to connect with local farmers to buy fresh, affordable produce and so developed a mobile marketplace connecting local farmers with consumers. Features include secure account management, product cart logic, and geolocation mapping.</p>
 <p class="tools">Android Studio, Java, Product Design</p>
 <div class="buttons"><a class="button main" href="project-localroots.html">Project brief</a></div>
 </article>
-<article class="project">
+<article id="spoiler-alert" class="project">
 <p class="big">47,000+</p><p class="label">user reviews imported into the database</p>
 <h3>SpoilerAlert!: Dataset Exploration, Cleaning and Trend Analysis</h3>
 <p class="text">Built a movie review platform that utilizes Docker for containerization and JSON for data handling to ensure seamless user review submissions. The site lets users read and write movie reviews, and interact through likes and comments. It includes a Python script that imports a Kaggle IMDb-style dataset into a structured JSON database containing movie metadata and over 47,000 user reviews.</p>
@@ -129,7 +143,6 @@
 <figure><img src="images/personal/zimbabwe.jpg" alt="Gamu in Zimbabwe" loading="lazy"><figcaption>Roots &amp; Resilience</figcaption></figure>
 <figure><img src="images/personal/peterhouse.jpeg" alt="Gamu's Top in Zimbabwe award for Information Technology" loading="lazy" style="object-position:right"><figcaption>Peterhouse Foundation</figcaption></figure>
 <figure><img src="images/personal/crochet.jpg" alt="A crocheted hat and bag" loading="lazy"><figcaption>Attention to Detail</figcaption></figure>
-<figure><img src="images/personal/tennis.jpg" alt="Gamu on a tennis court" loading="lazy"><figcaption>Discipline &amp; Focus</figcaption></figure>
 </div>
 </div></section>
 

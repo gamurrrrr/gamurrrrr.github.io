@@ -26,123 +26,164 @@ if (!calm && 'IntersectionObserver' in window) {
   document.querySelectorAll('.project .big').forEach(n => countUp.observe(n));
 }
 
-// ---------- 2. Tennis balls bouncing along a bar chart ----------
-const rally = document.querySelector('.rally');
-if (rally) {
-  const canvas = rally.querySelector('canvas');
-  const pen = canvas.getContext('2d');
-  const pause = document.getElementById('pause');
-  const GRAVITY = 1500;
-  let width, height, bars = [], balls = [], pointer = null, playing = !calm, visible = true, last = 0, frame = 0;
+// Smooth scrolling starts only after the page has loaded, so "Back to projects" lands straight away
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('settled'), 300));
 
-  // The bars rise from left to right, with ups and downs like real data
-  const shape = i => {
-    const x = i / (bars.length - 1);
-    return height * (0.13 + 0.33 * x + 0.055 * Math.sin(i * 1.9) + 0.04 * Math.sin(i * 0.7 + 1));
-  };
-  const barWidth = () => width / bars.length;
-  const top = i => height - shape(i) + bars[i].push;
+// ---------- 2. Problems solved with code: messy dots turn into a chart when the code runs ----------
+const ask = document.querySelector('.ask');
+if (ask) {
+  const QUESTIONS = [
+    { question: 'Can the tests run faster?',
+      code: '# Only for tests, not real logins\nreal = bcrypt.gensalt\nbcrypt.gensalt = (\n  lambda rounds=12, prefix=b"2b":\n    real(4, prefix))',
+      bars: [['Before', 260], ['After', 31]], full: 290, digits: 0, unit: ' sec',
+      finding: 'One small fix cut the wait by 88%.' },
+    { question: 'Does pricier skincare rate higher?',
+      code: "SELECT price_tier, AVG(rating)\nFROM products\nWHERE category = 'Skincare'\nGROUP BY price_tier;",
+      bars: [['Budget', 4.22], ['Mid-price', 4.35], ['Pricey', 4.32]], full: 5, digits: 2, unit: '',
+      finding: 'Paying twice as much didn’t help.' },
+    { question: 'Which Drake album suits lifting?',
+      code: "SELECT album, AVG(score) AS lifting\nFROM zone_scores\nWHERE zone = 'Lifting'\nGROUP BY album\nORDER BY lifting DESC LIMIT 3;",
+      bars: [['Thank Me Later', 78], ['ICEMAN', 72.5], ['So Far Gone', 71.1]], full: 100, digits: 1, unit: '',
+      finding: 'Thank Me Later comes out on top.' },
+  ];
+  const TYPING = 1.7, HOLD = 8.5; // seconds
+  const canvas = ask.querySelector('canvas'), pen = canvas.getContext('2d');
+  const picks = [...ask.querySelectorAll('.picks button:not(#pause)')];
+  const pause = document.getElementById('pause');
+  const code = ask.querySelector('code'), question = ask.querySelector('.question'), finding = ask.querySelector('.finding');
+  const ROWS = 4;
+  let current = 0, clock = 0, width = 0, height = 0, across = 0, dots = [], pointer = null;
+  let playing = !calm, visible = true, frame = 0, last = 0;
+
+  // Where every dot belongs once the data is sorted into bars
+  function plan() {
+    const { bars, full } = QUESTIONS[current];
+    const left = Math.min(130, width * 0.33), room = width - left - 74;
+    const gap = room / across, lane = height / bars.length;
+    const step = Math.min(gap, lane * 0.62 / ROWS);
+    const homes = [];
+    bars.forEach(([, value], b) => {
+      const columns = Math.round(value / full * across);
+      for (let x = 0; x < columns; x++) for (let y = 0; y < ROWS; y++)
+        homes.push([left + (x + 0.5) * gap, lane * (b + 0.5) + (y - (ROWS - 1) / 2) * step]);
+    });
+    // Mix the order so dots fly in from everywhere
+    dots.forEach((dot, i) => { dot.home = homes[dot.seat] || null; dot.r = Math.min(gap, step) * 0.4; });
+    return { left, room, lane };
+  }
 
   function resize() {
     const sharp = Math.min(devicePixelRatio || 1, 2);
     width = canvas.clientWidth; height = canvas.clientHeight;
     canvas.width = width * sharp; canvas.height = height * sharp;
     pen.setTransform(sharp, 0, 0, sharp, 0, 0);
-    const count = Math.max(9, Math.round(width / 58));
-    if (count !== bars.length) {
-      bars = Array.from({ length: count }, () => ({ push: 0, speed: 0, glow: 0 }));
-      balls = [];
+    const fit = Math.max(20, Math.min(40, Math.round(width / 13)));
+    if (fit !== across) {
+      across = fit;
+      const count = across * ROWS * 3, seats = [...Array(count).keys()].sort(() => Math.random() - 0.5);
+      dots = seats.map(seat => ({ seat, x: Math.random() * width, y: Math.random() * height, vx: 0, vy: 0, wander: Math.random() * 6.3, size: 0.6 + Math.random() * 0.9 }));
     }
-    if (!balls.length) serve(calm ? 0.55 : 0.12);
+    if (!playing) settle();
     draw();
   }
 
-  const radius = () => Math.max(13, Math.min(21, width / 60));
-
-  // Work out the speed needed to land on a chosen bar
-  function hop(ball, from) {
-    const to = from + (Math.random() < 0.35 ? 2 : 1);
-    ball.to = to;
-    const endX = (to + 0.5) * barWidth();
-    const endY = (to < bars.length ? height - shape(to) : height * 0.5) - radius();
-    const peak = Math.max(radius() + 4, Math.min(ball.y, endY) - height * (0.16 + Math.random() * 0.2));
-    const up = Math.sqrt(2 * GRAVITY * Math.max(ball.y - peak, 1));
-    const time = up / GRAVITY + Math.sqrt(2 * Math.max(endY - peak, 1) / GRAVITY);
-    ball.vy = -up; ball.vx = (endX - ball.x) / time;
+  // Show the finished answer at once (used for pause and for "less motion")
+  function settle() {
+    clock = Math.max(clock, TYPING + 2.2);
+    plan();
+    dots.forEach(d => { if (d.home) [d.x, d.y] = d.home; d.vx = d.vy = 0; });
+    words();
   }
 
-  function serve(place) {
-    const at = Math.max(0, Math.min(bars.length - 1, Math.floor(place * bars.length)));
-    const ball = { x: (at + 0.5) * barWidth(), y: height - shape(at) - radius(), turn: 0 };
-    hop(ball, at);
-    balls.push(ball);
-    if (balls.length > 6) balls.shift();
+  function choose(n) {
+    current = n; clock = 0;
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    question.textContent = QUESTIONS[n].question;
+    finding.textContent = QUESTIONS[n].finding;
+    if (!playing) settle(); else words();
+    draw(); run();
+  }
+
+  // Type the code. The letters still to come are there but invisible, so nothing jumps around.
+  let typed = -1, shown = -1;
+  function words() {
+    const { code: text } = QUESTIONS[current];
+    const n = Math.min(text.length, Math.floor(clock / TYPING * text.length));
+    if (n !== typed || shown !== current) {
+      typed = n; shown = current;
+      const rest = document.createElement('span');
+      rest.className = 'todo'; rest.textContent = text.slice(n);
+      code.replaceChildren(text.slice(0, n), rest);
+    }
+    finding.style.opacity = clock > TYPING + 1.3 ? 1 : 0;
   }
 
   function move(dt) {
-    bars.forEach((bar, i) => {
-      // Each bar is a spring. The pointer lifts the ones near it.
-      const near = pointer === null ? 0 : Math.max(0, 1 - Math.abs((i + 0.5) * barWidth() - pointer) / 150);
-      bar.speed += (-210 * (bar.push + near * height * 0.13) - 13 * bar.speed) * dt;
-      bar.push += bar.speed * dt;
-      bar.glow = Math.max(0, bar.glow - dt * 1.6);
-    });
-    for (const ball of balls) {
-      ball.vy += GRAVITY * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
-      ball.turn += ball.vx * dt / radius();
-      if (ball.vy > 0 && ball.to < bars.length && ball.x >= ball.to * barWidth() && ball.y + radius() >= top(ball.to)) {
-        ball.y = top(ball.to) - radius();
-        bars[ball.to].speed += 230; bars[ball.to].glow = 1;
-        hop(ball, ball.to);
+    const sorted = clock > TYPING;
+    for (const d of dots) {
+      if (sorted && d.home) { // a spring pulls the dot to its place
+        d.vx += ((d.home[0] - d.x) * 38 - d.vx * 10) * dt;
+        d.vy += ((d.home[1] - d.y) * 38 - d.vy * 10) * dt;
+      } else {                // messy data drifts about
+        d.wander += (Math.random() - 0.5) * 6 * dt;
+        d.vx += (Math.cos(d.wander) * 60 - d.vx) * 2 * dt;
+        d.vy += (Math.sin(d.wander) * 60 - d.vy) * 2 * dt;
+        if (d.x < 6) d.vx += 300 * dt; if (d.x > width - 6) d.vx -= 300 * dt;
+        if (d.y < 6) d.vy += 300 * dt; if (d.y > height - 6) d.vy -= 300 * dt;
       }
+      if (pointer) { // the mouse pushes dots away
+        const dx = d.x - pointer[0], dy = d.y - pointer[1], far = Math.hypot(dx, dy) || 1;
+        if (far < 60) { d.vx += dx / far * (60 - far) * 60 * dt; d.vy += dy / far * (60 - far) * 60 * dt; }
+      }
+      d.x += d.vx * dt; d.y += d.vy * dt;
     }
-    balls = balls.filter(b => b.x < width + 60 && b.y < height + 60);
-    if (!balls.length) serve(0);
   }
 
   function draw() {
+    const { bars, full, digits, unit } = QUESTIONS[current];
+    const { left, room, lane } = plan();
+    const tidy = Math.max(0, Math.min(1, (clock - TYPING) / 0.9));
     pen.clearRect(0, 0, width, height);
-    const w = barWidth(), gap = Math.min(8, w * 0.14);
-    bars.forEach((bar, i) => {
-      pen.fillStyle = '#111';
-      pen.fillRect(i * w + gap / 2, top(i), w - gap, height);
-      if (bar.glow > 0) { // the bar that was just hit lights up
-        pen.globalAlpha = bar.glow; pen.fillStyle = '#fff';
-        pen.fillRect(i * w + gap / 2, top(i), w - gap, height);
-        pen.globalAlpha = 1;
-      }
-    });
-    const r = radius();
-    for (const ball of balls) {
-      pen.save();
-      pen.translate(ball.x, ball.y); pen.rotate(ball.turn);
-      pen.beginPath(); pen.arc(0, 0, r, 0, 7); pen.clip();
-      pen.fillStyle = '#dcf24a'; pen.fillRect(-r, -r, 2 * r, 2 * r);
-      pen.strokeStyle = '#fff'; pen.lineWidth = r * 0.17;
-      for (const side of [-1, 1]) { pen.beginPath(); pen.arc(side * r * 1.25, 0, r * 0.85, 0, 7); pen.stroke(); }
-      pen.restore();
-      pen.beginPath(); pen.arc(ball.x, ball.y, r, 0, 7);
-      pen.strokeStyle = '#111'; pen.lineWidth = 1.5; pen.stroke();
+    pen.fillStyle = '#111';
+    for (const d of dots) {
+      pen.globalAlpha = d.home ? 1 : 1 - tidy; // dots with no place fade out
+      pen.beginPath(); pen.arc(d.x, d.y, d.r * (d.size + (1 - d.size) * tidy), 0, 7); pen.fill();
     }
+    pen.globalAlpha = Math.max(0, Math.min(1, (clock - TYPING - 0.7) / 0.5));
+    pen.textBaseline = 'middle';
+    bars.forEach(([name, value], b) => {
+      const y = lane * (b + 0.5);
+      pen.font = '500 16px Instrument, Arial, sans-serif';
+      pen.fillText(name, 0, y, left - 10);
+      pen.font = '700 18px Instrument, Arial, sans-serif';
+      pen.fillText(value.toFixed(digits) + unit, left + Math.round(value / full * across) / across * room + 10, y);
+    });
+    pen.globalAlpha = 1;
   }
 
   function loop(now) {
     frame = 0;
     if (!playing || !visible) return;
     const dt = Math.min((now - last) / 1000, 0.03); last = now;
-    move(dt / 2); move(dt / 2); draw();
-    frame = requestAnimationFrame(loop);
+    clock += dt;
+    if (clock > HOLD) choose((current + 1) % QUESTIONS.length);
+    move(dt); words(); draw();
+    run(now);
   }
-  const run = () => { if (!frame && playing && visible) { last = performance.now(); frame = requestAnimationFrame(loop); } };
-  const label = () => { pause.textContent = playing ? 'Pause' : 'Play'; };
+  function run() { if (!frame && playing && visible) { if (performance.now() - last > 100) last = performance.now(); frame = requestAnimationFrame(loop); } }
 
-  const place = e => e.clientX - canvas.getBoundingClientRect().left;
-  canvas.addEventListener('pointermove', e => { pointer = place(e); });
+  picks.forEach((b, i) => b.addEventListener('click', () => choose(i)));
+  pause.addEventListener('click', () => {
+    playing = !playing; pause.textContent = playing ? 'Pause' : 'Play';
+    if (!playing) settle();
+    draw(); run();
+  });
+  canvas.addEventListener('pointermove', e => { const box = canvas.getBoundingClientRect(); pointer = [e.clientX - box.left, e.clientY - box.top]; });
   for (const end of ['pointerleave', 'pointercancel']) canvas.addEventListener(end, () => { pointer = null; });
-  canvas.addEventListener('click', e => { if (playing) serve(place(e) / width); });
-  pause.addEventListener('click', () => { playing = !playing; label(); run(); });
-  // Stop working when the chart is off the screen, to save battery
+  // Stop working when it is off the screen, to save battery
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
-  rally.classList.add('ready'); label(); resize(); run();
+  if (calm) pause.textContent = 'Play';
+  resize(); choose(0);
+  document.fonts.ready.then(draw);
 }

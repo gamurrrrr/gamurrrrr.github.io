@@ -13,7 +13,7 @@
 <header class="top"><div class="wrap">
 <custom-navbar></custom-navbar>
 <div class="inner">
-<a class="back" href="index.html#projects">Back to projects</a>
+<a class="back" href="index.html#lost-in-translation"><span aria-hidden="true">&larr;</span> Back to projects</a>
 <h1>Lost In Translation</h1>
 <p class="lead">A language scavenger hunt web app, played around the UBC Okanagan campus.</p>
 <p class="tools">Capstone, UBC Okanagan, Sept 2026 to present</p>
@@ -21,7 +21,8 @@
 </div>
 </div></header>
 <main><section class="band"><div class="wrap">
-<div class="two middle"><div><h3>The project</h3><p>I am working in a 4-person team to build a web game for a UBCO faculty client. Language students follow audio clues around campus and prove their answers with GPS and photo recognition.</p><div class="space-small"><h3>Built with</h3><p>Python, FastAPI, PostgreSQL, SQL, React, TypeScript, Docker, GitHub Actions, Pytest, Vitest</p></div></div>
+<div class="two middle"><div><h3>The problem</h3><p>Language listening practice often means quizzes on a screen. This project, for a UBCO faculty client, moves it into a real place, with a little time pressure.</p>
+<div class="space-small"><h3>The solution</h3><p>A 4-person team, including me, is building a web game that sends students around campus. They listen to a clue in the language they are learning, walk to the room, and prove they found it with GPS and a photo. It is designed for six languages: Chinese, French, German, Japanese, Korean and Spanish.</p></div></div>
 <svg class="hunt" viewBox="0 0 540 390" role="img" aria-label="A route between four places on a map, starting from an audio clue">
 <path d="M50 330C110 250 60 170 150 150S250 270 330 240 380 90 470 90" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
 <path class="route" d="M50 330C110 250 60 170 150 150S250 270 330 240 380 90 470 90" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
@@ -32,23 +33,52 @@
 </svg></div>
 </div></section>
 <section class="band flush"><div class="wrap">
+<h2>How a hunt works</h2>
+<ol class="steps"><li><div><h3>Choose a language and level</h3><p>Basic clues say the room number. Advanced clues add directions. Expert clues are a description or small puzzle, with no number.</p></div></li><li><div><h3>Listen to the clue</h3><p>The game picks five places. Students can replay each clue as often as they need.</p></div></li><li><div><h3>Walk to the room</h3><p>A GPS check makes sure the student is really there.</p></div></li><li><div><h3>Snap the room number</h3><p>Image recognition reads the sign and compares it with the answer.</p></div></li><li><div><h3>Earn points</h3><p>Harder levels and fewer attempts earn more points, which count toward badges, a class leaderboard and a store.</p></div></li></ol>
+</div></section>
+<section class="band flush"><div class="wrap">
 <h2>How it looks</h2>
 <p>Design mockups of the student side of the game.</p>
 <div class="phones space"><figure><img src="images/lostintranslation-language.png" width="780" height="1688" alt="Screen for choosing one of six languages" loading="lazy"><figcaption>Pick a language</figcaption></figure><figure><img src="images/lostintranslation-level.png" width="780" height="1688" alt="Screen for choosing Basic, Advanced or Expert" loading="lazy"><figcaption>Choose a level</figcaption></figure><figure><img src="images/lostintranslation-photo.png" width="780" height="1688" alt="Camera screen reading the number on a room sign" loading="lazy"><figcaption>Snap the room number</figcaption></figure><figure><img src="images/lostintranslation-found.png" width="780" height="1688" alt="Success screen showing points earned for finding room 214" loading="lazy"><figcaption>Earn points</figcaption></figure></div>
+<div class="space"><h3>The teacher dashboard</h3><p>Teachers see how their class is doing, what students find hardest and who could use a hand.</p>
+<figure class="space-small"><div class="shot"><img src="images/lostintranslation-dashboard.png" width="1800" height="1266" alt="Teacher dashboard with class totals, a class roster and a list of students who could use a hand" loading="lazy"></div><figcaption>Early design mockup with sample data.</figcaption></figure></div>
+<div class="space"><h3>Badges to collect</h3><p>Each language has five badges, from first hunt to master.</p>
+<figure class="space-small"><img class="badges" src="images/lostintranslation-badges.png" width="1221" height="851" alt="Badges for French, Spanish and German, from first hunt to master" loading="lazy"><figcaption>The French, Spanish and German sets. Our team chose the ideas and the art was made with AI.</figcaption></figure></div>
 </div></section>
-<section class="band flush"><div class="wrap">
-<h2>What I built</h2>
-<div class="three"><div><h3>Teacher reports</h3><p>Used SQL to turn game data into per-student summaries and "hardest location" rankings, with CSV export.</p></div>
-<div><h3>Core game features</h3><p>Developed game sessions, badges, a points store, assigned hunts and admin account tools on the backend.</p></div>
-<div><h3>Client feedback</h3><p>Turned feedback into features, such as removing student numbers for privacy and archiving records instead of deleting them.</p></div></div>
+<section class="band"><div class="wrap">
+<h2>What I worked on</h2>
+<div class="three">
+<div><h3>Teacher reports</h3><p>Used SQL to turn game data into per-student summaries and "hardest location" rankings, with CSV export.</p></div>
+<div><h3>Game sessions</h3><p>Built the backend for starting a game, serving each audio clue without giving away the answer, and counting how often clues are replayed.</p></div>
+<div><h3>Badges and store</h3><p>Wrote the rules that award badges for each language and level, and a store where students spend points on profile icons.</p></div>
+<div><h3>Assigned hunts</h3><p>Let teachers assign a hunt to a class with a due date, and see which students have finished it.</p></div>
+<div><h3>Admin tools</h3><p>Built tools to manage accounts, move classes between teachers and archive records.</p></div>
+<div><h3>Planning and diagrams</h3><p>Helped map how data moves through the system, kept meeting minutes and set up automatic test runs in GitHub Actions.</p></div>
+</div>
 </div></section>
 <section class="band blue"><div class="wrap">
-<h2>Faster tests</h2>
-<div class="two"><div><p>I cut backend test time by 88% by finding and fixing a slow password-hashing step in the tests.</p>
+<h2>Listening to the client</h2>
+<div class="two">
+<div><h3>Student numbers removed</h3><p>The client raised privacy, so we stopped collecting student numbers. Teachers now add students by username instead.</p></div>
+<div><h3>Archive, don’t delete</h3><p>Students, teachers and classes are archived instead of deleted, so teachers keep past progress and mistakes can be undone.</p></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Making the tests 88% faster</h2>
+<div class="two"><div><p>Our backend tests took over four minutes. I found the cause: every test account had its password scrambled at full strength, which is slow on purpose to stop attackers. I switched to a lighter setting for tests only. Real passwords keep full protection.</p>
 <div class="bar"><div><span>Before</span><span>260 seconds</span></div><i style="--v:100%"></i></div>
 <div class="bar"><div><span>After</span><span>31 seconds</span></div><i style="--v:11.9%"></i></div></div>
 <div class="two"><div><p class="big">45+</p><p class="label">merged pull requests</p></div><div><p class="big">300</p><p class="label">automated tests, roughly</p></div></div></div>
 </div></section>
+<section class="band blue"><div class="wrap">
+<h2>How it’s built</h2>
+<div class="three">
+<div><h3>What people see</h3><p>React and TypeScript, with separate screens for students, teachers, admins and guests. Tested with Vitest.</p></div>
+<div><h3>Behind the scenes</h3><p>Python and FastAPI handle logins, games, GPS checks and reports. PaddleOCR reads the room numbers. Tested with Pytest.</p></div>
+<div><h3>Data and delivery</h3><p>PostgreSQL stores the data. Docker runs the whole app the same way on any computer, and GitHub Actions runs the tests automatically.</p></div>
+</div>
+</div></section>
+<div class="wrap end"><a class="back" href="index.html#lost-in-translation"><span aria-hidden="true">&larr;</span> Back to projects</a></div>
 </main>
 
 <custom-footer></custom-footer>
