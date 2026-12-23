@@ -48,7 +48,7 @@ h3{font-size:27px;line-height:1.15;margin-bottom:9px}
 .hero>div:first-child{padding-bottom:26px}
 /* The photo has a see-through background, and stands on the line under it */
 .photo{align-self:end;padding-top:8px}
-.photo img{width:100%;aspect-ratio:1;object-fit:cover}
+.photo img{width:85%;max-width:460px;margin-inline:auto;aspect-ratio:1;object-fit:cover}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,56px)}
