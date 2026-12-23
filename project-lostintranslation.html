@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost In Translation | Gamu Mhere</title>
+<meta name="description" content="A web scavenger hunt that gets language students listening to audio clues around campus.">
+<link rel="stylesheet" href="style.css">
+<script src="components/navbar.js" defer></script>
+<script src="components/footer.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<custom-navbar></custom-navbar>
+<div class="inner">
+<a class="back" href="index.html#projects">Back to projects</a>
+<h1>Lost In Translation</h1>
+<p class="lead">A language scavenger hunt web app, played around the UBC Okanagan campus.</p>
+<p class="tools">Capstone, UBC Okanagan, Sept 2026 to present</p>
+<div class="buttons"><a class="button main" href="https://github.com/COSC-499-W2026/capstone-project-team-7" target="_blank" rel="noopener">View source code</a></div>
+</div>
+</div></header>
+<main><section class="band"><div class="wrap">
+<div class="two middle"><div><h3>The project</h3><p>I am working in a 4-person team to build a web game for a UBCO faculty client. Language students follow audio clues around campus and prove their answers with GPS and photo recognition.</p><div class="space-small"><h3>Built with</h3><p>Python, FastAPI, PostgreSQL, SQL, React, TypeScript, Docker, GitHub Actions, Pytest, Vitest</p></div></div>
+<svg class="hunt" viewBox="0 0 540 390" role="img" aria-label="A route between four places on a map, starting from an audio clue">
+<path d="M50 330C110 250 60 170 150 150S250 270 330 240 380 90 470 90" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+<path class="route" d="M50 330C110 250 60 170 150 150S250 270 330 240 380 90 470 90" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
+<g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" transform="translate(50 330)"><path class="wave" d="M24-14a28 28 0 0 1 0 28"/><path class="wave" style="--d:.25s" d="M37-23a46 46 0 0 1 0 46"/><path class="wave" style="--d:.5s" d="M50-32a64 64 0 0 1 0 64"/></g>
+<circle cx="50" cy="330" r="17" fill="#111"/><path d="M45 322l13 8-13 8z" fill="#fff"/>
+<g transform="translate(150 150)"><g class="pin" style="--d:0s"><path d="M0 0C-9-15-19-23-19-37a19 19 0 0 1 38 0C19-23 9-15 0 0Z" fill="#111"/><circle cy="-37" r="7" fill="#fff"/></g></g><g transform="translate(330 240)"><g class="pin" style="--d:0.4s"><path d="M0 0C-9-15-19-23-19-37a19 19 0 0 1 38 0C19-23 9-15 0 0Z" fill="#111"/><circle cy="-37" r="7" fill="#fff"/></g></g><g transform="translate(470 90)"><g class="pin" style="--d:0.8s"><path d="M0 0C-9-15-19-23-19-37a19 19 0 0 1 38 0C19-23 9-15 0 0Z" fill="#111"/><circle cy="-37" r="7" fill="#fff"/></g></g>
+<circle class="walker" r="11" fill="#dcf24a" stroke="#111" stroke-width="2.5" style="offset-path:path('M50 330C110 250 60 170 150 150S250 270 330 240 380 90 470 90')"/>
+</svg></div>
+</div></section>
+<section class="band flush"><div class="wrap">
+<h2>What I built</h2>
+<div class="three"><div><h3>Teacher reports</h3><p>Used SQL to turn game data into per-student summaries and "hardest location" rankings, with CSV export.</p></div>
+<div><h3>Core game features</h3><p>Developed game sessions, badges, a points store, assigned hunts and admin account tools on the backend.</p></div>
+<div><h3>Client feedback</h3><p>Turned feedback into features, such as removing student numbers for privacy and archiving records instead of deleting them.</p></div></div>
+</div></section>
+<section class="band blue"><div class="wrap">
+<h2>Faster tests</h2>
+<div class="two"><div><p>I cut backend test time by 88% by finding and fixing a slow password-hashing step in the tests.</p>
+<div class="bar"><div><span>Before</span><span>260 seconds</span></div><i style="--v:100%"></i></div>
+<div class="bar"><div><span>After</span><span>31 seconds</span></div><i style="--v:11.9%"></i></div></div>
+<div class="two"><div><p class="big">45+</p><p class="label">merged pull requests</p></div><div><p class="big">300</p><p class="label">automated tests, roughly</p></div></div></div>
+</div></section>
+</main>
+
+<custom-footer></custom-footer>
+</body>
+</html>
