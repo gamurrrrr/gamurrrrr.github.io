@@ -63,12 +63,6 @@ h3{font-size:27px;line-height:1.15;margin-bottom:9px}
 .tools{color:var(--soft);margin-bottom:16px}
 .project .buttons{margin-top:auto}
 
-/* Jobs */
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px clamp(28px,5vw,72px);border-top:1px solid var(--ink);padding-block:24px 34px}
-.job .label{margin-bottom:12px}
-.job .bullets{margin:0}
-.job .bullets li:first-child{margin-top:0}
-
 .list{list-style:none;padding:0}
 .list li{border-bottom:1px solid var(--line);padding:8px 0}
 .award{font-size:22px;line-height:1.3;margin-top:12px}
@@ -131,6 +125,35 @@ pre .k{color:var(--blue)}pre .f{color:#f3d58c}pre .c{color:#aaa}pre .n{color:#f5
 .ask code .todo{visibility:hidden}
 .ask canvas{display:block;width:100%;height:206px}
 .small{font-size:15px;grid-column:1/-1}
+/* The little desktop */
+.desk{position:relative;height:610px;overflow:hidden;background:var(--blue);margin-bottom:clamp(40px,5vw,64px)}
+.wall{position:absolute;inset:0 0 70px;display:grid;place-items:center;font:500 clamp(90px,21vw,280px)/1 var(--head);color:#fff;letter-spacing:-.03em;max-width:none!important}
+.win{position:absolute;width:min(430px,76%);background:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 #0002;opacity:0;visibility:hidden;transform:translateY(40px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1),visibility .3s}
+.win.open{opacity:1;visibility:visible;transform:none}
+.win header{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding-left:12px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
+.desk button{font:600 16px/1.2 Instrument,Arial,sans-serif;background:none;border:0;color:inherit;cursor:pointer}
+.win header button{width:44px;height:40px;font-size:20px}
+.win img{width:100%}
+.win a{display:block;font-weight:600}
+.win a span{display:block;padding:10px 12px}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:#fff;border:2px solid var(--ink);z-index:999}
+.desk .dock button{padding:12px 15px}
+.dock button:hover{background:#e6eef7}
+.dock button[aria-pressed=true]{background:var(--ink);color:#fff}
+.desk button:focus-visible,.map button:focus-visible{outline:3px solid #1c5fae;outline-offset:2px}
+
+/* The skill map */
+.map{position:relative;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;background:var(--blue);padding:clamp(18px,3vw,34px) clamp(14px,4vw,44px);margin:18px 0 clamp(36px,5vw,60px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map ul{list-style:none;padding:0}
+.map button{display:block;white-space:nowrap;background:none;border:0;padding:8px 0;color:inherit;font:500 clamp(17px,2.5vw,29px)/1.15 var(--head);font-optical-sizing:none;font-variation-settings:"opsz" 9;text-align:left;cursor:pointer;transition:opacity .3s,transform .3s}
+.map ul+ul button{text-align:right;margin-left:auto}
+.map .dim{opacity:.5}
+.map .lit{transform:translateX(8px)}
+.map ul+ul .lit{transform:translateX(-8px)}
+.map path{fill:none;stroke:#fff;stroke-width:2}
+.map path.lit{stroke:var(--ink);stroke-width:3;transform:none}
+.map circle{fill:#fff;stroke:var(--ink);stroke-width:3}
 .hero h1 span{display:block;overflow:hidden;padding:.12em .04em .1em 0;margin:-.12em 0 -.1em}
 .hero h1 i{display:block;font-style:normal}
 .feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-bottom:clamp(40px,5vw,64px);border-top:1px solid var(--ink);align-items:stretch}
@@ -154,7 +177,8 @@ pre .k{color:var(--blue)}pre .f{color:#f3d58c}pre .c{color:#aaa}pre .n{color:#f5
 .hero,.two,.three,.feature,.ask .wrap{grid-template-columns:minmax(0,1fr)}
 .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
 .album figure:first-child{flex-basis:100%}
-.job{grid-template-columns:minmax(0,1fr)}
 .menu div{gap:0 18px}
+.desk{height:560px;margin-inline:calc(-1*clamp(18px,4vw,44px))}
+.desk .dock button{padding:12px 9px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){html.settled{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html.settled{scroll-behavior:auto}.win,.map button{transition:none}}

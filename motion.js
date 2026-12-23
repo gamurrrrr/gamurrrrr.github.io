@@ -187,3 +187,123 @@ if (ask) {
   resize(); choose(0);
   document.fonts.ready.then(draw);
 }
+
+// ---------- 3. The little desktop: projects open as windows you can drag ----------
+const desk = document.querySelector('.desk');
+if (desk) {
+  // button, window title, picture, link, and where it starts (percent from the left and top)
+  const WINDOWS = [
+    ['EasyTime', 'EasyTime', 'easytime.jpg', 'project-easytime.html', 4, 5],
+    ['Capstone', 'Lost In Translation', 'capstone.jpg', 'project-lostintranslation.html', 55, 4],
+    ['Beauty', 'Is expensive beauty worth it?', 'beauty.jpg', 'https://gamurrrrr.github.io/is-expensive-beauty-worth-it/', 10, 20],
+    ['Drake', 'Drake at the gym', 'drake.jpg', 'https://gamurrrrr.github.io/drake-at-the-gym/', 50, 22],
+  ];
+  const dock = desk.querySelector('.dock');
+  let top = 1, touched = false;
+  const openers = WINDOWS.map(([label, title, picture, link, x, y], i) => {
+    const win = document.createElement('article');
+    win.className = 'win';
+    win.innerHTML = `<header><span>${title}</span><button type="button" aria-label="Close ${title}">×</button></header>
+      <a href="${link}"><img src="images/desktop/${picture}" alt="" draggable="false"><span>Open this project</span></a>`;
+    const small = desk.clientWidth < 980; // on phones and tablets the windows stack like cards
+    win.style.left = (small ? (i % 2 ? 21 : 3) : x) + '%';
+    win.style.top = (small ? 3 + i * 12 : y) + '%';
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = label;
+    const show = on => {
+      win.classList.toggle('open', on);
+      button.setAttribute('aria-pressed', on);
+      if (on) win.style.zIndex = ++top;
+    };
+    show(false);
+    button.addEventListener('click', () => { touched = true; show(!win.classList.contains('open')); });
+    win.querySelector('button').addEventListener('click', () => { touched = true; show(false); });
+    win.addEventListener('pointerdown', () => { win.style.zIndex = ++top; });
+
+    // Drag by the black bar
+    const bar = win.querySelector('header');
+    let grab = null;
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      bar.setPointerCapture(e.pointerId);
+      grab = [e.clientX - win.offsetLeft, e.clientY - win.offsetTop];
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!grab) return;
+      const half = win.offsetWidth / 2; // always keep part of the window in view
+      win.style.left = Math.max(-half, Math.min(desk.clientWidth - half, e.clientX - grab[0])) + 'px';
+      win.style.top = Math.max(0, Math.min(desk.clientHeight - 110, e.clientY - grab[1])) + 'px';
+    });
+    for (const end of ['pointerup', 'pointercancel']) bar.addEventListener(end, () => { grab = null; });
+    desk.append(win); dock.append(button);
+    return show;
+  });
+  // Open them one by one when the desktop comes into view
+  new IntersectionObserver(([e], watcher) => {
+    if (!e.isIntersecting) return;
+    watcher.disconnect();
+    openers.forEach((show, i) => setTimeout(() => { if (!touched) show(true); }, calm ? 0 : 300 + i * 500));
+  }, { threshold: 0.3 }).observe(desk);
+}
+
+// ---------- 4. The skill map: lines join each skill to where I used it ----------
+const map = document.querySelector('.map');
+if (map) {
+  const svg = map.querySelector('svg');
+  const skills = [...map.querySelectorAll('[data-used]')], places = [...map.querySelectorAll('[data-place]')];
+  const shape = name => svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', name));
+  let lines = [], chosen = skills[0], balls = [], began = 0, tour = 0;
+
+  function middle(el) { // measured without the little sideways nudge
+    let y = el.offsetHeight / 2;
+    for (let e = el; e !== map; e = e.offsetParent) y += e.offsetTop;
+    return y;
+  }
+  function draw() {
+    svg.replaceChildren(); balls = [];
+    lines = skills.flatMap(skill => skill.dataset.used.split(' ').map(key => {
+      const place = places.find(p => p.dataset.place === key), path = shape('path');
+      const x1 = skill.offsetLeft + skill.offsetWidth + 20, x2 = place.offsetLeft - 22, half = (x1 + x2) / 2;
+      const y1 = middle(skill), y2 = middle(place);
+      path.setAttribute('d', `M${x1} ${y1}C${half} ${y1} ${half} ${y2} ${x2} ${y2}`);
+      return { skill, place, path };
+    }));
+    choose(chosen);
+  }
+  function choose(button) {
+    chosen = button;
+    const lit = lines.filter(l => l.skill === button || l.place === button);
+    for (const l of lines) l.path.classList.toggle('lit', lit.includes(l));
+    for (const b of [...skills, ...places]) {
+      const on = b === button || lit.some(l => l.skill === b || l.place === b);
+      b.className = on ? 'lit' : 'dim';
+      b.setAttribute('aria-pressed', b === button);
+    }
+    balls.forEach(b => b.dot.remove());
+    lit.forEach(l => svg.append(l.path)); // dark lines go on top
+    balls = calm ? [] : lit.map(l => { const dot = shape('circle'); dot.setAttribute('r', 7); return { dot, path: l.path, long: l.path.getTotalLength() }; });
+    began = performance.now(); roll(began);
+  }
+  function roll(now) { // a ball runs along each dark line, once
+    const t = Math.max(0, Math.min(1, (now - began) / 1100)), eased = t * t * (3 - 2 * t);
+    for (const { dot, path, long } of balls) {
+      const spot = path.getPointAtLength(long * eased);
+      dot.setAttribute('cx', spot.x); dot.setAttribute('cy', spot.y);
+    }
+    if (t < 1 && balls.length) { cancelAnimationFrame(roll.next); roll.next = requestAnimationFrame(roll); }
+  }
+  const stop = () => { clearInterval(tour); tour = -1; };
+  for (const b of [...skills, ...places]) for (const act of ['click', 'pointerenter', 'focus']) b.addEventListener(act, () => { stop(); if (chosen !== b) choose(b); });
+
+  new ResizeObserver(draw).observe(map);
+  document.fonts.ready.then(draw);
+  // Show every skill once, then rest. It stops as soon as a visitor picks one.
+  if (!calm) new IntersectionObserver(([e]) => {
+    if (tour < 0) return;
+    clearInterval(tour);
+    if (e.isIntersecting) tour = setInterval(() => {
+      const next = skills.indexOf(chosen) + 1;
+      if (next < skills.length) choose(skills[next]); else { choose(skills[0]); stop(); }
+    }, 2600);
+  }, { threshold: 0.3 }).observe(map);
+}
