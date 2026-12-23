@@ -40,13 +40,14 @@ h3{font-size:27px;line-height:1.15;margin-bottom:9px}
 .button.main:hover{background:#1c4f8c;color:#fff}
 
 /* Top of the home page */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;padding-top:clamp(20px,2.4vw,32px)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;padding-top:clamp(20px,2.4vw,32px);border-bottom:1px solid var(--ink)}
 .hero h1{font-size:clamp(74px,9.4vw,136px);line-height:.88}
 .hero .lead{font-size:clamp(25px,2.3vw,31px);line-height:1.2;margin:22px 0 12px}
 .hero p{max-width:46ch}
 .hero .buttons{margin-top:22px}
 .hero>div:first-child{padding-bottom:26px}
-.photo{padding-block:8px 26px}
+/* The photo has a see-through background, and stands on the line under it */
+.photo{align-self:end;padding-top:8px}
 .photo img{width:100%;aspect-ratio:1;object-fit:cover}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px)}
