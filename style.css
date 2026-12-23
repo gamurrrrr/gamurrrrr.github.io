@@ -125,26 +125,8 @@ pre .k{color:var(--blue)}pre .f{color:#f3d58c}pre .c{color:#aaa}pre .n{color:#f5
 .ask code .todo{visibility:hidden}
 .ask canvas{display:block;width:100%;height:206px}
 .small{font-size:15px;grid-column:1/-1}
-/* The little desktop */
-.desk{position:relative;height:610px;overflow:hidden;background:var(--blue);margin-bottom:clamp(40px,5vw,64px)}
-.wall{position:absolute;inset:0 0 70px;display:grid;place-items:center;font:500 clamp(90px,21vw,280px)/1 var(--head);color:#fff;letter-spacing:-.03em;max-width:none!important}
-.win{position:absolute;width:min(430px,76%);background:#fff;border:2px solid var(--ink);box-shadow:7px 7px 0 #0002;opacity:0;visibility:hidden;transform:translateY(40px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.2,1.3,.4,1),visibility .3s}
-.win.open{opacity:1;visibility:visible;transform:none}
-.win header{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding-left:12px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
-.desk button{font:600 16px/1.2 Instrument,Arial,sans-serif;background:none;border:0;color:inherit;cursor:pointer}
-.win header button{width:44px;height:40px;font-size:20px}
-.win img{width:100%}
-.win a{display:block;font-weight:600}
-.win a span{display:block;padding:10px 12px}
-.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:#fff;border:2px solid var(--ink);z-index:999}
-.desk .dock button{padding:12px 15px}
-.dock button:hover{background:#e6eef7}
-.dock button[aria-pressed=true]{background:var(--ink);color:#fff}
-.desk button:focus-visible,.map button:focus-visible{outline:3px solid #1c5fae;outline-offset:2px}
-
-@media(min-width:700px){.win{width:min(430px,44%)}}
-
 /* The skill map */
+.map button:focus-visible{outline:3px solid #1c5fae;outline-offset:2px}
 .map{position:relative;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;background:var(--blue);padding:clamp(18px,3vw,34px) clamp(14px,4vw,44px);margin:18px 0 clamp(36px,5vw,60px)}
 .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map ul{list-style:none;padding:0}
@@ -180,7 +162,5 @@ pre .k{color:var(--blue)}pre .f{color:#f3d58c}pre .c{color:#aaa}pre .n{color:#f5
 .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
 .album figure:first-child{flex-basis:100%}
 .menu div{gap:0 18px}
-.desk{height:560px;margin-inline:calc(-1*clamp(18px,4vw,44px))}
-.desk .dock button{padding:12px 9px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){html.settled{scroll-behavior:auto}.win,.map button{transition:none}}
+@media(prefers-reduced-motion:reduce){html.settled{scroll-behavior:auto}.map button{transition:none}}

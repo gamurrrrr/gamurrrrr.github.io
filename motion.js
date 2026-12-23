@@ -189,65 +189,7 @@ if (ask) {
   document.fonts.ready.then(draw);
 }
 
-// ---------- 3. The little desktop: projects open as windows you can drag ----------
-const desk = document.querySelector('.desk');
-if (desk) {
-  // button, window title, picture, link, and where it starts (percent from the left and top)
-  const WINDOWS = [
-    ['EasyTime', 'EasyTime', 'easytime.jpg', 'project-easytime.html', 4, 5],
-    ['Capstone', 'Lost In Translation', 'capstone.jpg', 'project-lostintranslation.html', 55, 4],
-    ['Beauty', 'Is expensive beauty worth it?', 'beauty.jpg', 'https://gamurrrrr.github.io/is-expensive-beauty-worth-it/', 10, 20],
-    ['Drake', 'Drake at the gym', 'drake.jpg', 'https://gamurrrrr.github.io/drake-at-the-gym/', 50, 22],
-  ];
-  const dock = desk.querySelector('.dock');
-  let top = 1, touched = false;
-  const openers = WINDOWS.map(([label, title, picture, link, x, y], i) => {
-    const win = document.createElement('article');
-    win.className = 'win';
-    win.innerHTML = `<header><span>${title}</span><button type="button" aria-label="Close ${title}">×</button></header>
-      <a href="${link}"><img src="images/desktop/${picture}" alt="" draggable="false"><span>Open this project</span></a>`;
-    const small = desk.clientWidth < 700; // on a phone the windows stack like cards
-    win.style.left = (small ? (i % 2 ? 21 : 3) : x) + '%';
-    win.style.top = (small ? 3 + i * 12 : y) + '%';
-    const button = document.createElement('button');
-    button.type = 'button'; button.textContent = label;
-    const show = on => {
-      win.classList.toggle('open', on);
-      button.setAttribute('aria-pressed', on);
-      if (on) win.style.zIndex = ++top;
-    };
-    show(false);
-    button.addEventListener('click', () => { touched = true; show(!win.classList.contains('open')); });
-    win.querySelector('button').addEventListener('click', () => { touched = true; show(false); });
-    win.addEventListener('pointerdown', () => { win.style.zIndex = ++top; });
-
-    // Drag by the black bar
-    const bar = win.querySelector('header');
-    let grab = null;
-    bar.addEventListener('pointerdown', e => {
-      if (e.target.closest('button')) return;
-      bar.setPointerCapture(e.pointerId);
-      grab = [e.clientX - win.offsetLeft, e.clientY - win.offsetTop];
-    });
-    bar.addEventListener('pointermove', e => {
-      if (!grab) return;
-      const half = win.offsetWidth / 2; // always keep part of the window in view
-      win.style.left = Math.max(-half, Math.min(desk.clientWidth - half, e.clientX - grab[0])) + 'px';
-      win.style.top = Math.max(0, Math.min(desk.clientHeight - 110, e.clientY - grab[1])) + 'px';
-    });
-    for (const end of ['pointerup', 'pointercancel']) bar.addEventListener(end, () => { grab = null; });
-    desk.append(win); dock.append(button);
-    return show;
-  });
-  // Open them one by one when the desktop comes into view
-  new IntersectionObserver(([e], watcher) => {
-    if (!e.isIntersecting) return;
-    watcher.disconnect();
-    openers.forEach((show, i) => setTimeout(() => { if (!touched) show(true); }, calm ? 0 : 300 + i * 500));
-  }, { threshold: 0.3 }).observe(desk);
-}
-
-// ---------- 4. The skill map: lines join each skill to where I used it ----------
+// ---------- 3. The skill map: lines join each skill to where I used it ----------
 const map = document.querySelector('.map');
 if (map) {
   const svg = map.querySelector('svg');
