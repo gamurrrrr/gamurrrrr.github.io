@@ -7,6 +7,7 @@ class Navbar extends HTMLElement {
         <div>
           <a href="index.html#about">About</a>
           <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
           <a href="index.html#skills">Skills</a>
           <a href="index.html#contact">Contact</a>
         </div>
