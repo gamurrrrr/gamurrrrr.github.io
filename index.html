@@ -1,507 +1,127 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gamu Mhere | Business Analyst Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                            950: '#052e16',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamu Mhere | Business Analyst Portfolio</title>
+<meta name="description" content="Portfolio of Gamu Mhere, a final-year Computer Science student at UBC and aspiring business analyst.">
+<link rel="stylesheet" href="style.css">
+<script src="components/navbar.js" defer></script>
+<script src="components/footer.js" defer></script>
 </head>
-<body class="bg-amber-50 text-gray-800 font-sans">
-    <custom-navbar></custom-navbar>
-    
-    <main class="container mx-auto px-4 py-12 md:py-24">
-       <section class="grid md:grid-cols-2 gap-12 items-center mb-24">
-            <div class="space-y-8"> <h1 class="text-6xl md:text-8xl font-serif font-bold tracking-tight leading-tight">
-                    <span class="text-primary-700">Gamu Mhere</span>
-                </h1>
-                
-                <h2 class="text-3xl md:text-4xl font-light text-gray-600">
-                    Bridging Computer Science & Business Strategy
-                </h2>
-                
-                <p class="text-xl text-gray-700 leading-relaxed max-w-lg">
-                    Final-year B.Sc. Computer Science student (Minor in Psychology) at UBC. I combine technical data skills with an understanding of user behavior to drive operational efficiency.
-                </p>
-                
-                <div class="flex flex-wrap gap-4">
-                    <a href="#projects" class="px-8 py-4 text-lg bg-primary-600 hover:bg-primary-700 text-white rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2 font-semibold">
-                        View Projects
-                    </a>
-
-                    <a href="resume.pdf" target="_blank" class="px-8 py-4 text-lg border-2 border-primary-600 text-primary-600 hover:bg-primary-50 rounded-xl transition-all duration-300 flex items-center gap-2 shadow-sm font-semibold">
-                        <i data-feather="file-text" class="w-5 h-5"></i>
-                        Resume
-                    </a>
-
-                    <a href="#contact" class="px-8 py-4 text-lg border-2 border-primary-600 text-primary-600 hover:bg-primary-50 rounded-xl transition-all duration-300 flex items-center gap-2 shadow-sm font-semibold">
-                        <i data-feather="mail" class="w-5 h-5"></i>
-                        Contact
-                    </a>
-                </div>
-            </div>
-            
-            <div class="relative">
-                <div class="absolute -inset-8 bg-primary-100 rounded-2xl -z-10 rotate-3"></div>
-                <div class="rounded-xl overflow-hidden shadow-xl">
-                    <img src="images/profile.jpeg" alt="Gamu Mhere" class="w-full h-auto object-cover">
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="mb-24">
-            <div class="flex items-center mb-12">
-                <div class="h-px bg-gray-300 flex-1"></div>
-                <h2 class="text-3xl font-serif font-bold px-6 text-center">About Me</h2>
-                <div class="h-px bg-gray-300 flex-1"></div>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-primary-500">
-                    <div class="text-primary-600 mb-4">
-                        <i data-feather="book" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Education</h3>
-                    <p class="text-gray-600">
-                        Final-year CS student at UBC Okanagan with an expected graduation date of <strong>May 2027</strong>. Coursework includes Data Science, Databases, Data Analytics, Human Computer Interaction, Project Management,Software Engineering,  and Statistics.
-                    </p>
-                </div>
-                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-primary-500">
-                    <div class="text-primary-600 mb-4">
-                        <i data-feather="briefcase" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Experience</h3>
-                    <p class="text-gray-600">
-                        Hands-on experience in retail operations, using inventory systems to track product movement and identifying inefficiencies in staff scheduling, as well as customer service excellence.
-                    </p>
-                </div>
-                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-primary-500">
-                    <div class="text-primary-600 mb-4">
-                        <i data-feather="users" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Community</h3>
-                    <p class="text-gray-600">
-                        Active participant in the UBCO Coding Club and Girls In Tech, collaborating on projects and fostering diversity in the technology field.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="mb-24">
-            <div class="flex items-center mb-12">
-                <div class="h-px bg-gray-300 flex-1"></div>
-                <h2 class="text-3xl font-serif font-bold px-6 text-center">Key Projects</h2>
-                <div class="h-px bg-gray-300 flex-1"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                    <div class="h-48 bg-primary-100 flex items-center justify-center">
-                        <i data-feather="shopping-bag" class="w-16 h-16 text-primary-600"></i>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Is Expensive Beauty Worth It? Price vs. Rating Analysis</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">
-                            Compares prices and customer ratings for 2,784 Sephora products to see if paying more gets you something people like more. Pricey products rated only about 0.1 stars higher out of 5, with a clear gap in just 4 of 29 product types. It also compares ingredient lists to find cheaper lookalikes.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Python</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">SQL</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Data Cleaning</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Data Visualization</span>
-                        </div>
-
-                        <div class="flex gap-3 mt-auto">
-                            <a href="https://github.com/gamurrrrr/is-expensive-beauty-worth-it" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
-                                <i data-feather="github" class="w-4 h-4"></i>
-                                Source Code
-                            </a>
-                            <a href="https://gamurrrrr.github.io/is-expensive-beauty-worth-it/" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-primary-50 hover:bg-primary-100 text-primary-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors border border-primary-200">
-                                <i data-feather="external-link" class="w-4 h-4"></i>
-                                View Website
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                    <div class="h-48 bg-primary-100 flex items-center justify-center">
-                        <i data-feather="headphones" class="w-16 h-16 text-primary-600"></i>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Drake at the Gym: Matching Music to Workouts</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">
-                            Scores 309 Drake songs from 17 albums to find the best fit for warm-up, lifting, cardio and cool-down. <em>Thank Me Later</em> came out on top for lifting and <em>ICEMAN</em> for cardio. The results were checked by changing the scoring at random 1,000 times.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Python</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">SQL</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Scoring Model</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Interactive Website</span>
-                        </div>
-
-                        <div class="flex gap-3 mt-auto">
-                            <a href="https://github.com/gamurrrrr/drake-at-the-gym" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
-                                <i data-feather="github" class="w-4 h-4"></i>
-                                Source Code
-                            </a>
-                            <a href="https://gamurrrrr.github.io/drake-at-the-gym/" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-primary-50 hover:bg-primary-100 text-primary-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors border border-primary-200">
-                                <i data-feather="external-link" class="w-4 h-4"></i>
-                                View Website
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-    <div class="h-48 bg-primary-100 flex items-center justify-center">
-        <i data-feather="bar-chart-2" class="w-16 h-16 text-primary-600"></i>
-    </div>
-    <div class="p-6">
-        <h3 class="text-xl font-semibold mb-2">Supply Chain & Operations Analysis</h3>
-        <p class="text-gray-600 mb-4">
-            Analyzed 4 years of sales and inventory data to identify cost-saving opportunities. Developed a custom "Warehouse Efficiency Score" to benchmark facility performance and used linear forecasting to predict 2024 revenue trends. Recommendations included liquidating dead stock and standardizing workflows based on the top-performing Toronto facility.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">SQL</span>
-            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Excel Forecasting</span>
-            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Data Visualization</span>
-            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Strategic Planning</span>
-        </div>
-        <a href="project-analysis.html" class="text-primary-600 hover:text-primary-800 font-medium inline-flex items-center">
-    View Case Study
-    <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
-</a>
-    </div>
+<body>
+<div class="wrap">
+<custom-navbar></custom-navbar>
+<header class="hero">
+<div>
+<h1>Gamu<br>Mhere</h1>
+<p class="lead">Bridging Computer Science &amp; Business Strategy</p>
+<p>Final-year B.Sc. Computer Science student (Minor in Psychology) at UBC. I combine technical data skills with an understanding of user behavior to drive operational efficiency.</p>
+<div class="buttons">
+<a class="button main" href="#projects">View projects</a>
+<a class="button" href="resume.pdf" target="_blank">Resume</a>
+<a class="button" href="#contact">Contact</a>
 </div>
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                    <div class="h-48 bg-primary-100 flex items-center justify-center">
-                        <i data-feather="clock" class="w-16 h-16 text-primary-600"></i>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">EasyTime: Workforce Optimization and Operational Efficiency</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">
-                            EasyTime is a web-based staff scheduling and time-tracking app designed for small businesses, inspired by the scheduling inefficiencies I noticed while working in retail. It simplifies creating and managing employee schedules, clock-ins, and availability while providing features like shift swaps, payroll estimates, and exportable summaries, all in one modern, intuitive interface.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Smartsheet</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Figma</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Process Improvement</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">REACT+Vite</span>
-                        </div>
-                        
-                        <div class="flex gap-3 mt-auto">
-                            <a href="https://github.com/gamurrrrr/EasyTimeScheduling" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
-                                <i data-feather="github" class="w-4 h-4"></i>
-                                Source Code
-                            </a>
-                            <a href="project-easytime.html" class="flex-1 flex items-center justify-center gap-2 bg-primary-50 hover:bg-primary-100 text-primary-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors border border-primary-200">
-                                <i data-feather="layout" class="w-4 h-4"></i>
-                                Project Brief
-                            </a>
-                        </div>
-                    </div>
-                </div>
+</div>
+<div class="photo"><img src="images/profile.jpeg" width="1254" height="1254" alt="Gamu Mhere"></div>
+</header>
+</div>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                    <div class="h-48 bg-primary-100 flex items-center justify-center">
-                        <i data-feather="shopping-cart" class="w-16 h-16 text-primary-600"></i>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Local Roots: Direct-to-Consumer Marketplace</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">
-                            Identified the difficulties the average consumer faces in trying to connect with local farmers to buy fresh, affordable produce and so developed a mobile marketplace connecting local farmers with consumers. Features include secure account management, product cart logic, and geolocation mapping.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Android Studio</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Java</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Product Design</span>
-                        </div>
+<main>
+<section id="projects" class="band"><div class="wrap">
+<h2>Key projects</h2>
+<div class="two projects">
+<article class="project">
+<p class="big">0.1</p><p class="label">stars is about all the extra rating pricey products get</p>
+<h3>Is Expensive Beauty Worth It? Price vs. Rating Analysis</h3>
+<p class="text">Compares prices and customer ratings for 2,784 Sephora products to see if paying more gets you something people like more. Pricey products rated only about 0.1 stars higher out of 5, with a clear gap in just 4 of 29 product types. It also compares ingredient lists to find cheaper lookalikes.</p>
+<p class="tools">Python, SQL, Data Cleaning, Data Visualization</p>
+<div class="buttons"><a class="button main" href="https://gamurrrrr.github.io/is-expensive-beauty-worth-it/" target="_blank" rel="noopener">View website</a><a class="button" href="https://github.com/gamurrrrr/is-expensive-beauty-worth-it" target="_blank" rel="noopener">Source code</a></div>
+</article>
+<article class="project">
+<p class="big">309</p><p class="label">Drake songs scored for every part of a workout</p>
+<h3>Drake at the Gym: Matching Music to Workouts</h3>
+<p class="text">Scores 309 Drake songs from 17 albums to find the best fit for warm-up, lifting, cardio and cool-down. <em>Thank Me Later</em> came out on top for lifting and <em>ICEMAN</em> for cardio. The results were checked by changing the scoring at random 1,000 times.</p>
+<p class="tools">Python, SQL, Scoring Model, Interactive Website</p>
+<div class="buttons"><a class="button main" href="https://gamurrrrr.github.io/drake-at-the-gym/" target="_blank" rel="noopener">View website</a><a class="button" href="https://github.com/gamurrrrr/drake-at-the-gym" target="_blank" rel="noopener">Source code</a></div>
+</article>
+<article class="project">
+<p class="big">0.042</p><p class="label">was Toronto’s efficiency score, the best of three warehouses</p>
+<h3>Supply Chain &amp; Operations Analysis</h3>
+<p class="text">Analyzed 4 years of sales and inventory data to identify cost-saving opportunities. Developed a custom "Warehouse Efficiency Score" to benchmark facility performance and used linear forecasting to predict 2024 revenue trends. Recommendations included liquidating dead stock and standardizing workflows based on the top-performing Toronto facility.</p>
+<p class="tools">SQL, Excel Forecasting, Data Visualization, Strategic Planning</p>
+<div class="buttons"><a class="button main" href="project-analysis.html">View case study</a></div>
+</article>
+<article class="project">
+<p class="big">~40%</p><p class="label">less admin time than scheduling in spreadsheets</p>
+<h3>EasyTime: Workforce Optimization and Operational Efficiency</h3>
+<p class="text">EasyTime is a web-based staff scheduling and time-tracking app designed for small businesses, inspired by the scheduling inefficiencies I noticed while working in retail. It simplifies creating and managing employee schedules, clock-ins, and availability while providing features like shift swaps, payroll estimates, and exportable summaries, all in one modern, intuitive interface.</p>
+<p class="tools">Smartsheet, Figma, Process Improvement, React + Vite</p>
+<div class="buttons"><a class="button main" href="project-easytime.html">Project brief</a><a class="button" href="https://github.com/gamurrrrr/EasyTimeScheduling" target="_blank" rel="noopener">Source code</a></div>
+</article>
+<article class="project">
+<p class="big">100%</p><p class="label">of the 10 locals surveyed preferred a mobile app</p>
+<h3>Local Roots: Direct-to-Consumer Marketplace</h3>
+<p class="text">Identified the difficulties the average consumer faces in trying to connect with local farmers to buy fresh, affordable produce and so developed a mobile marketplace connecting local farmers with consumers. Features include secure account management, product cart logic, and geolocation mapping.</p>
+<p class="tools">Android Studio, Java, Product Design</p>
+<div class="buttons"><a class="button main" href="project-localroots.html">Project brief</a></div>
+</article>
+<article class="project">
+<p class="big">47,000+</p><p class="label">user reviews imported into the database</p>
+<h3>SpoilerAlert!: Dataset Exploration, Cleaning and Trend Analysis</h3>
+<p class="text">Built a movie review platform that utilizes Docker for containerization and JSON for data handling to ensure seamless user review submissions. The site lets users read and write movie reviews, and interact through likes and comments. It includes a Python script that imports a Kaggle IMDb-style dataset into a structured JSON database containing movie metadata and over 47,000 user reviews.</p>
+<p class="tools">Python, Docker, JSON</p>
+<div class="buttons"><a class="button main" href="project-spoileralert.html">Project brief</a><a class="button" href="https://github.com/gamurrrrr/SpoilerAlert--movieReviewWebsite" target="_blank" rel="noopener">Source code</a></div>
+</article>
+</div>
+</div></section>
 
-                        <div class="flex gap-3 mt-auto">
-                            <a href="https://github.com/gamurrrrr/COSC341-Local-Roots" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
-                                <i data-feather="github" class="w-4 h-4"></i>
-                                Source Code
-                            </a>
-                            <a href="project-localroots.html" class="flex-1 flex items-center justify-center gap-2 bg-primary-50 hover:bg-primary-100 text-primary-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors border border-primary-200">
-                                <i data-feather="layout" class="w-4 h-4"></i>
-                                Project Brief
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section id="about" class="band blue"><div class="wrap">
+<h2>About me</h2>
+<div class="three">
+<div><h3>Education</h3><p>Final-year CS student at UBC Okanagan with an expected graduation date of <strong>May 2027</strong>. Coursework includes Data Science, Databases, Data Analytics, Human Computer Interaction, Project Management, Software Engineering, and Statistics.</p></div>
+<div><h3>Experience</h3><p>Hands-on experience in retail operations, using inventory systems to track product movement and identifying inefficiencies in staff scheduling, as well as customer service excellence.</p></div>
+<div><h3>Community</h3><p>Active participant in the UBCO Coding Club and Girls In Tech, collaborating on projects and fostering diversity in the technology field.</p></div>
+</div>
+</div></section>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                    <div class="h-48 bg-primary-100 flex items-center justify-center">
-                        <i data-feather="film" class="w-16 h-16 text-primary-600"></i>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">SpoilerAlert!: Dataset Exploration, Cleaning and Trend Analysis</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">
-                            Built a movie review platform that utilizes Docker for containerization and JSON for data handling to ensure seamless user review submissions. The site lets users read and write movie reviews, and interact through likes and comments. It includes a Python script that imports a Kaggle IMDb-style dataset into a structured JSON database containing movie metadata and over 47,000 user reviews.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Python</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">Docker</span>
-                            <span class="px-3 py-1 bg-primary-100 text-primary-800 rounded-full text-sm">JSON</span>
-                        </div>
+<section id="skills" class="band"><div class="wrap">
+<h2>Skills toolkit</h2>
+<div class="three">
+<div><h3>Technical</h3><ul class="list"><li>SQL</li><li>Python</li><li>HTML</li><li>JavaScript</li></ul></div>
+<div><h3>Analysis &amp; tools</h3><ul class="list"><li>Microsoft Suite (Excel, Word, PowerPoint, Sheets)</li><li>MySQL</li><li>Git &amp; Version Control</li><li>Power BI</li><li>RStudio</li></ul></div>
+<div><h3>Design &amp; strategy</h3><ul class="list"><li>Trend &amp; Descriptive Analysis</li><li>Figma (Prototyping)</li><li>User Research Methods</li><li>Technical Documentation</li><li>Project Management</li><li>Stakeholder Communication</li></ul></div>
+</div>
+</div></section>
 
-                        <div class="flex gap-3 mt-auto">
-                            <a href="https://github.com/gamurrrrr/SpoilerAlert--movieReviewWebsite" target="_blank" class="flex-1 flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
-                                <i data-feather="github" class="w-4 h-4"></i>
-                                Source Code
-                            </a>
-                            <a href="project-spoileralert.html" class="flex-1 flex items-center justify-center gap-2 bg-primary-50 hover:bg-primary-100 text-primary-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors border border-primary-200">
-                                <i data-feather="layout" class="w-4 h-4"></i>
-                                Project Brief
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="personal" class="band flush"><div class="wrap">
+<h2>Beyond the resume</h2>
+<div class="two">
+<div><h3>The Peterhouse Foundation</h3><p>My drive for excellence began at Peterhouse Girls in Zimbabwe. It was there that I learned the value of being well-rounded - balancing rigorous academics with competitive sports and service.</p>
+<p class="award">Received the Cambridge Learner's Award (2021) for achieving the Top Grade in Zimbabwe for IT.</p></div>
+<div><h3>From Zimbabwe to Canada</h3><p>Moving to Canada as an international student enforced my ability to adapt quickly to new environments. I bring this same global perspective and resilience to every business challenge I tackle.</p></div>
+<div><h3>Crochet</h3><p>Teaches me pattern recognition and patience. If you miss one stitch, the whole design shifts.</p></div>
+<div><h3>Tennis &amp; gym</h3><p>My daily commitment to discipline. I believe consistency is the key to growth.</p></div>
+</div>
+<div class="album">
+<figure><img src="images/personal/zimbabwe.jpg" alt="Gamu in Zimbabwe" loading="lazy"><figcaption>Roots &amp; Resilience</figcaption></figure>
+<figure><img src="images/personal/peterhouse.jpeg" alt="Gamu's Top in Zimbabwe award for Information Technology" loading="lazy" style="object-position:right"><figcaption>Peterhouse Foundation</figcaption></figure>
+<figure><img src="images/personal/crochet.jpg" alt="A crocheted hat and bag" loading="lazy"><figcaption>Attention to Detail</figcaption></figure>
+<figure><img src="images/personal/tennis.jpg" alt="Gamu on a tennis court" loading="lazy"><figcaption>Discipline &amp; Focus</figcaption></figure>
+</div>
+</div></section>
 
-        <section id="skills" class="mb-24">
-            <div class="flex items-center mb-12">
-                <div class="h-px bg-gray-300 flex-1"></div>
-                <h2 class="text-3xl font-serif font-bold px-6 text-center">Skills Toolkit</h2>
-                <div class="h-px bg-gray-300 flex-1"></div>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-xl font-semibold mb-4 text-primary-700">Technical</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>SQL</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Python</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>HTML </span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Javascript </span>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold mb-4 text-primary-700">Analysis & Tools</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Microsoft Suite (Excel, Word, PowerPoint, Sheets)</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>MySQL</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Git & Version Control </span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>PowerBI </span>
-                        </li>
-                         <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>RStudio </span>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold mb-4 text-primary-700">Design & Strategy</h3>
-                    <ul class="space-y-3">
-                         <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Trend & Descriptive Analysis </span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Figma (Prototyping) </span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>User Research Methods</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Technical Documentation</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Project Management</span>
-                             <li class="flex items-start">
-                            <i data-feather="check" class="w-5 h-5 text-primary-600 mt-0.5 mr-2"></i>
-                            <span>Stakeholder Communication </span>
-                        </li>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-<section id="personal" class="mb-24 scroll-mt-24">
-            <div class="flex items-center mb-12">
-                <div class="h-px bg-gray-300 flex-1"></div>
-                <h2 class="text-3xl font-serif font-bold px-6 text-center">Beyond the Resume</h2>
-                <div class="h-px bg-gray-300 flex-1"></div>
-            </div>
+<section id="contact" class="band contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p>Currently based in Kelowna, BC and open to Junior Business Analyst and Data Analyst roles anywhere across Canada.</p>
+<div class="buttons">
+<a class="button main" href="mailto:gamu.mhere@gmail.com">Email</a>
+<a class="button" href="https://www.linkedin.com/in/gamuchiraimhere" target="_blank" rel="noopener">LinkedIn</a>
+<a class="button" href="https://github.com/gamurrrrr" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div></section>
+</main>
 
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-8">
-                    
-                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-600">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2 flex items-center">
-                            <i data-feather="award" class="text-blue-600 mr-3"></i>
-                            The Peterhouse Foundation
-                        </h3>
-                        <p class="text-gray-600 leading-relaxed mb-4">
-                            My drive for excellence began at Peterhouse Girls in Zimbabwe. It was there that I learned the value of being well-rounded - balancing rigorous academics with competitive sports and service.
-                        </p>
-                        <div class="flex items-center gap-3 bg-blue-50 p-3 rounded-lg">
-                            <i data-feather="star" class="text-yellow-500 w-5 h-5 fill-current"></i>
-                            <span class="text-sm text-blue-900 font-medium">
-                                Received the Cambridge Learner's Award (2021) for achieving the Top Grade in Zimbabwe for IT.
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-primary-500">
-                        <h3 class="text-xl font-bold text-gray-900 mb-2 flex items-center">
-                            <i data-feather="globe" class="text-primary-600 mr-3"></i>
-                            From Zimbabwe to Canada
-                        </h3>
-                        <p class="text-gray-600 leading-relaxed">
-                            Moving to Canada as an international student enforced my ability to adapt quickly to new environments. I bring this same global perspective and resilience to every business challenge I tackle.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-4">Fueling Creativity & Discipline</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="flex items-start">
-                                <div class="bg-amber-100 p-2 rounded-lg text-amber-700 mr-3 mt-1">
-                                    <i data-feather="box"></i> 
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-gray-800">Crochet</h4>
-                                    <p class="text-sm text-gray-500">
-                                        Teaches me pattern recognition and patience. If you miss one stitch, the whole design shifts.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="bg-purple-100 p-2 rounded-lg text-purple-700 mr-3 mt-1">
-                                    <i data-feather="activity"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-gray-800">Tennis & Gym</h4>
-                                    <p class="text-sm text-gray-500">
-                                        My daily commitment to discipline. I believe consistency is the key to growth.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 h-full">
-                    
-                    <div class="relative group overflow-hidden rounded-2xl shadow-md aspect-square">
-                        <img src="images/personal/zimbabwe.jpg" alt="Gamu in Zimbabwe" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                            <span class="text-white text-xs font-medium">Roots & Resilience</span>
-                        </div>
-                    </div>
-
-                    <div class="relative group overflow-hidden rounded-2xl shadow-md aspect-square">
-                        <img src="images/personal/peterhouse.jpeg" alt="Peterhouse Girls School" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                            <span class="text-white text-xs font-medium">Peterhouse Foundation</span>
-                        </div>
-                    </div>
-
-                    <div class="relative group overflow-hidden rounded-2xl shadow-md aspect-square">
-                        <img src="images/personal/crochet.jpg" alt="Crochet Project" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                            <span class="text-white text-xs font-medium">Attention to Detail</span>
-                        </div>
-                    </div>
-
-                    <div class="relative group overflow-hidden rounded-2xl shadow-md aspect-square">
-                        <img src="images/personal/tennis.jpg" alt="Tennis Court" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                            <span class="text-white text-xs font-medium">Discipline & Focus</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-        <section id="contact" class="mb-12">
-            <div class="flex items-center mb-12">
-                <div class="h-px bg-gray-300 flex-1"></div>
-                <h2 class="text-3xl font-serif font-bold px-6 text-center">Get in Touch</h2>
-                <div class="h-px bg-gray-300 flex-1"></div>
-            </div>
-            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
-                <div class="p-8 w-full text-center">
-                    <p class="text-gray-600 mb-6">
-                        Currently based in Kelowna, BC and open to Junior Business Analyst and Data Analyst roles anywhere across Canada.
-                    </p>
-                    <div class="flex justify-center space-x-8 mb-8">
-                        <a href="https://www.linkedin.com/in/gamuchiraimhere" target="_blank" class="text-gray-600 hover:text-primary-600 transition-colors duration-300 flex flex-col items-center gap-2">
-                            <i data-feather="linkedin" class="w-8 h-8"></i>
-                            <span class="text-sm">LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/gamurrrrr" target="_blank" class="text-gray-600 hover:text-primary-600 transition-colors duration-300 flex flex-col items-center gap-2">
-                            <i data-feather="github" class="w-8 h-8"></i>
-                            <span class="text-sm">GitHub</span> 
-                        </a>
-                        <a href="mailto:gamu.mhere@gmail.com" class="text-gray-600 hover:text-primary-600 transition-colors duration-300 flex flex-col items-center gap-2">
-                            <i data-feather="mail" class="w-8 h-8"></i>
-                            <span class="text-sm">Email</span> 
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <custom-footer></custom-footer>
-
-    <script src="components/navbar.js"></script>
-    <script src="components/footer.js"></script>
-    <script src="script.js"></script>
-    <script>
-        feather.replace();
-    </script>
+<custom-footer></custom-footer>
 </body>
 </html>
