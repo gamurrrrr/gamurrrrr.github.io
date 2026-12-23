@@ -205,7 +205,7 @@ if (desk) {
     win.className = 'win';
     win.innerHTML = `<header><span>${title}</span><button type="button" aria-label="Close ${title}">×</button></header>
       <a href="${link}"><img src="images/desktop/${picture}" alt="" draggable="false"><span>Open this project</span></a>`;
-    const small = desk.clientWidth < 980; // on phones and tablets the windows stack like cards
+    const small = desk.clientWidth < 700; // on a phone the windows stack like cards
     win.style.left = (small ? (i % 2 ? 21 : 3) : x) + '%';
     win.style.top = (small ? 3 + i * 12 : y) + '%';
     const button = document.createElement('button');
