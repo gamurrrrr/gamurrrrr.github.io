@@ -140,6 +140,7 @@ if (ask) {
   }
 
   function draw() {
+    if (width < 220) return; // the page is still being laid out, so there is no room to draw yet
     const { bars, full, digits, unit } = QUESTIONS[current];
     const { left, room, lane } = plan();
     const tidy = Math.max(0, Math.min(1, (clock - TYPING) / 0.9));

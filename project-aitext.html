@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI vs. Human Text | Gamu Mhere</title>
+<meta name="description" content="Finding statistical clues that separate AI writing from human writing, with Python, MySQL and Power BI.">
+<link rel="stylesheet" href="style.css">
+<script src="components/navbar.js" defer></script>
+<script src="components/footer.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<custom-navbar></custom-navbar>
+<div class="inner">
+<a class="back" href="index.html#ai-text"><span aria-hidden="true">&larr;</span> Back to projects</a>
+<h1>AI vs. Human Text</h1>
+<p class="lead">Can numbers alone tell you whether a person or an AI wrote something?</p>
+<p class="tools">Team data project, UBC Okanagan, March 2026</p>
+<div class="buttons"><a class="button main" href="https://github.com/gamurrrrr/Analyzing-Attributes-of-AI-Generated-vs.-Human-Written-Text" target="_blank" rel="noopener">View source code</a></div>
+</div>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<div class="two middle"><div><h3>The question</h3><p>AI writing is everywhere, and it can be hard to spot. Our 3-person team looked for small statistical clues that give it away.</p>
+<div class="space-small"><h3>The data</h3><p>A public Kaggle dataset of 500 short texts: 249 labeled as human and 251 as AI. The AI texts come from five models: GPT-4o mini, GPT-5, Claude 2, Llama 3 and BLOOMZ.</p></div></div>
+<svg class="hunt" viewBox="0 0 540 390" role="img" aria-label="Human sentences drawn as lines of very different lengths, and AI sentences as lines of similar lengths">
+<g font-family="Bodoni,Didot,serif" font-size="34" fill="#111"><text x="50" y="80">Human</text><text x="300" y="80">AI</text></g>
+<g fill="none" stroke="#111" stroke-width="12"><path d="M50 122h185"/><path d="M50 156h70"/><path d="M50 190h150"/><path d="M50 224h38"/><path d="M50 258h190"/><path d="M50 292h105"/><path d="M50 326h56"/></g>
+<g fill="none" stroke="#fff" stroke-width="12"><path d="M300 122h150"/><path d="M300 156h138"/><path d="M300 190h156"/><path d="M300 224h144"/><path d="M300 258h152"/><path d="M300 292h140"/><path d="M300 326h148"/></g>
+</svg></div>
+</div></section>
+<section class="band blue"><div class="wrap">
+<h2>My question</h2>
+<p>I asked whether humans write less evenly than AI does. I measured it in two ways.</p>
+<div class="two space">
+<div><h3>Sentence length: yes</h3><p>I measured how much sentence length changes within each text. Human texts varied about 40% more, and a statistical test showed this is very unlikely to be chance (p &lt; 0.001).</p>
+<div class="bar"><div><span>Human</span><span>3.6 words</span></div><i style="--v:90.7%"></i></div>
+<div class="bar"><div><span>AI</span><span>2.6 words</span></div><i style="--v:65%"></i></div>
+<p class="small space-small">Average spread (standard deviation) in sentence length, for the 189 texts with two or more sentences.</p></div>
+<div><h3>Word variety: no</h3><p>I also measured how often each text repeats words. Humans and AI came out almost the same, with no meaningful difference (p = 0.44).</p>
+<div class="bar"><div><span>Human</span><span>97% unique words</span></div><i style="--v:97.3%"></i></div>
+<div class="bar"><div><span>AI</span><span>97% unique words</span></div><i style="--v:96.9%"></i></div></div>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>What I worked on</h2>
+<div class="three">
+<div><h3>The analysis</h3><p>Wrote the Python script that reads texts from MySQL, measures sentence length and word variety, and saves the results back.</p></div>
+<div><h3>The statistics</h3><p>Used a Mann-Whitney U test, which compares two groups without assuming the numbers follow a neat bell curve.</p></div>
+<div><h3>The charts</h3><p>Built Power BI charts from my results, and wrote the team’s guide for connecting Power BI to the database.</p></div>
+</div>
+</div></section>
+<section class="band flush"><div class="wrap">
+<h2>What my team found</h2>
+<div class="two">
+<div><h3>Plagiarism scores</h3><p>Human texts scored higher on average (0.18) than AI texts (0.07). The two groups overlap, so a low score alone can’t tell you who wrote something.</p></div>
+<div><h3>Length</h3><p>Human texts were a little longer, averaging 18 words compared with 15 for AI.</p></div>
+</div>
+</div></section>
+<section class="band flush"><div class="wrap">
+<h2>What to keep in mind</h2>
+<p>The texts are very short, and many follow the same sentence patterns, including the ones labeled human. These results describe this dataset, and longer, real-world writing could look different.</p>
+</div></section>
+<section class="band blue"><div class="wrap">
+<h2>How it works</h2>
+<div class="three">
+<div><h3>Collect and clean</h3><p>Python downloads the dataset from Kaggle and prepares it with pandas.</p></div>
+<div><h3>Store</h3><p>The data goes into a MySQL database that runs in Docker, so everyone on the team has the same setup.</p></div>
+<div><h3>Analyze and show</h3><p>Python and SQL answer each question, and Power BI turns the answers into charts.</p></div>
+</div>
+</div></section>
+<div class="wrap end"><a class="back" href="index.html#ai-text"><span aria-hidden="true">&larr;</span> Back to projects</a></div>
+</main>
+<custom-footer></custom-footer>
+</body>
+</html>
